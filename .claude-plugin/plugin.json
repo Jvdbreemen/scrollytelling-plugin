@@ -1,0 +1,19 @@
+{
+  "name": "scrollytelling",
+  "version": "0.1.0",
+  "description": "Journalistieke scrollytelling: van script tot implementatie in Hugo, React of Pageflow-structuur.",
+  "author": {
+    "name": "Jim van den Breemen",
+    "url": "https://github.com/Jvdbreemen"
+  },
+  "keywords": [
+    "scrollytelling",
+    "journalism",
+    "hugo",
+    "react",
+    "gsap",
+    "scrollama",
+    "storytelling"
+  ],
+  "license": "MIT"
+}

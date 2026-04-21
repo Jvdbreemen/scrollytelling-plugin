@@ -1,0 +1,219 @@
+# Volledig voorbeeld: "De lege etalages van Arnhem"
+# 4 hoofdstukken, alle scene-types. Drop in `data/stories/de-lege-etalages.yaml`.
+
+slug: de-lege-etalages
+title: De lege etalages van Arnhem
+subtitle: Hoe een winkelstraat leegliep, en wat bewoners erover denken
+authors:
+  - name: Jim van den Breemen
+    role: reportage, fotografie
+  - name: Naam Tweede
+    role: data en grafieken
+date: 2026-05-15
+reading_time_min: 14
+cover:
+  image: cover.jpg
+  alt: Verlaten winkelgalerij in het centrum van Arnhem bij avond, een enkele lantaarn aan
+theme: editorial-dark
+navigation:
+  type: top-bar
+  show_progress: true
+  show_chapter_titles: true
+
+chapters:
+  # ────────────────────────────────────────────────────────────────────
+  - id: ch-01
+    number: 1
+    title: De straat
+    intro: "In het Spijkerkwartier staan in 2024 negenenveertig panden leeg. Tien jaar geleden waren dat er zes."
+    scenes:
+      - id: sc-01-hero
+        type: hero
+        background: 01-straat-overview.jpg
+        background_alt: Overzichtsfoto van de Steenstraat in Arnhem, in de mist
+        title: De Steenstraat
+        subtitle: Ooit de drukste winkelstraat van Gelderland
+
+      - id: sc-01-longform-a
+        type: longform
+        body: |
+          Wie op een dinsdagochtend over de Steenstraat loopt, ziet vooral wat er niet is.
+          Een bakker, een kapper en een sportzaak vormen de uitersten van een straat die ooit
+          dertig winkels telde. Tussen de ramen prijken A4-tjes: *Te huur*, *Te koop*, *Leeggeruimd*.
+
+          Het probleem is niet uniek voor Arnhem. Tussen 2014 en 2024 steeg de landelijke
+          leegstand in stadscentra van 7,1% naar 10,3% (CBS Statline, 2024). Maar in Arnhem
+          gaat het harder dan elders.
+
+      - id: sc-01-scrolly-map
+        type: scrolly
+        pattern: sticky-map
+        background: map-arnhem
+        beats:
+          - id: b01
+            location: { lng: 5.9066, lat: 51.9851, zoom: 14, pitch: 0 }
+            text: "Arnhem in 2014. Zes panden staan leeg in het kernwinkelgebied."
+          - id: b02
+            location: { lng: 5.9066, lat: 51.9851, zoom: 14.5, pitch: 30 }
+            text: "Tussen 2016 en 2019 sluiten drie grote ketens: V&D, Hudson's Bay en Perry Sport."
+          - id: b03
+            location: { lng: 5.9080, lat: 51.9845, zoom: 15, pitch: 45 }
+            text: "2024: negenenveertig lege panden. De gemeente spreekt van een 'structureel probleem'."
+
+      - id: sc-01-quote
+        type: quote
+        text: "Vroeger moest je je wringen tussen de mensen. Nu hoor je alleen je eigen voetstappen."
+        attribution: "Yvonne (62), bewoner sinds 1998"
+        background: 01-quote-bg.jpg
+
+  # ────────────────────────────────────────────────────────────────────
+  - id: ch-02
+    number: 2
+    title: De cijfers
+    intro: "Hoe ziet leegstand er uit in getallen? En wat doen die getallen met een wijk?"
+    scenes:
+      - id: sc-02-chart-leegstand
+        type: chart
+        chart_type: line
+        data_source: data/leegstand-per-jaar.csv
+        x: year
+        y: vacant_shops
+        annotations:
+          - at: 2015
+            text: "V&D failliet"
+          - at: 2020
+            text: "Corona"
+          - at: 2023
+            text: "Huurprijsbevriezing"
+        caption: "Lege winkelpanden in Arnhem centrum, 2010 tot 2024. Bron: Locatus (2024)."
+
+      - id: sc-02-longform-a
+        type: longform
+        body: |
+          De grafiek laat twee schokgolven zien. Eerst de val van V&D in 2015, die in Arnhem
+          een gat van 4.200 vierkante meter achterlaat. Daarna corona, dat vooral kleinere
+          zelfstandigen treft.
+
+          Wat niet in de cijfers staat: welke straten hard getroffen zijn en welke niet.
+
+      - id: sc-02-scrolly-prices
+        type: scrolly
+        pattern: sticky-chart
+        beats:
+          - id: c01
+            text: "Huurprijzen per vierkante meter op de Steenstraat zakten van €180 naar €95."
+          - id: c02
+            text: "Op de nabijgelegen Korenstraat bleven ze stabiel rond €140."
+          - id: c03
+            text: "Het verschil zit in de samenstelling: specialistische winkels overleven, algemene niet."
+
+      - id: sc-02-quote
+        type: quote
+        text: "We hebben het te lang als een tijdelijk probleem behandeld."
+        attribution: "Centrummanager Arnhem, Jeroen H."
+
+  # ────────────────────────────────────────────────────────────────────
+  - id: ch-03
+    number: 3
+    title: De bewoners
+    intro: "Niet alleen winkeliers voelen de leegstand. We spraken drie bewoners."
+    scenes:
+      - id: sc-03-hero
+        type: hero
+        background: 03-yvonne-portret.jpg
+        background_alt: Yvonne bij haar voordeur aan de Steenstraat, lichte avond
+
+      - id: sc-03-audio
+        type: media
+        format: audio
+        source: audio/yvonne-interview.mp3
+        duration_sec: 287
+        transcript: transcripts/yvonne.md
+        caption: "Yvonne (62), bewoner sinds 1998. 'Ik mis het zwaaien.'"
+        poster: 03-yvonne-waveform.jpg
+
+      - id: sc-03-longform-a
+        type: longform
+        body: |
+          Yvonne verhuisde in 1998 naar het Spijkerkwartier omdat het een stad in een stad was.
+          Ze hoefde niet verder dan honderd meter voor brood, koffie, boeken of een gesprek.
+          Nu rijdt ze elke week met de bus naar winkelcentrum Kronenburg.
+
+          Haar klacht is niet de sluiting zelf. Het is het gebrek aan vervanging.
+
+      - id: sc-03-scrolly-portret
+        type: scrolly
+        pattern: sticky-image-side
+        beats:
+          - id: p01
+            image: 03-portret-01.jpg
+            alt: Halil in zijn vroegere toko, 2019
+            text: "Halil opende zijn toko in 2011. 'De eerste jaren ging het goed.'"
+          - id: p02
+            image: 03-portret-02.jpg
+            alt: Halil met zijn dochter in het pand, 2023
+            text: "Zijn dochter nam het over. Ze bleef tot 2023."
+          - id: p03
+            image: 03-portret-03.jpg
+            alt: Leeg pand met 'Te huur' briefje, 2024
+            text: "Het pand staat nu te huur. De vraagprijs is te hoog voor nieuwe starters."
+
+      - id: sc-03-video
+        type: media
+        format: video
+        source: video/rondleiding-steenstraat.mp4
+        poster: 03-video-poster.jpg
+        caption: "Een rondleiding door de Steenstraat op een dinsdagochtend in maart 2026."
+
+  # ────────────────────────────────────────────────────────────────────
+  - id: ch-04
+    number: 4
+    title: Wat nu
+    intro: "Drie scenario's: meer woningen, andere winkels, of niets."
+    scenes:
+      - id: sc-04-longform-a
+        type: longform
+        body: |
+          Het rapport van de gemeente (Arnhem, 2024) noemt drie routes:
+
+          1. **Transformatie** — lege winkels omzetten naar woningen of ateliers.
+          2. **Herbestemming** — horeca en diensten in plaats van retail.
+          3. **Niets doen** — wachten tot de markt zichzelf herstelt.
+
+          Van de drie heeft niets doen de minste voorstanders. Maar ook de duurste route,
+          volledige transformatie, stuit op weerstand.
+
+      - id: sc-04-scrolly-scenarios
+        type: scrolly
+        pattern: sticky-image-overlay
+        beats:
+          - id: s01
+            image: 04-scenario-transformatie.jpg
+            alt: Impressie met appartementen boven winkels
+            text: "Transformatie. Kosten: circa €12 miljoen over tien jaar."
+            variant: default
+          - id: s02
+            image: 04-scenario-herbestemming.jpg
+            alt: Café-terras op de plek van een voormalige elektronicazaak
+            text: "Herbestemming. Sneller uitvoerbaar, maar levert minder woonruimte op."
+            variant: default
+          - id: s03
+            image: 04-scenario-niets.jpg
+            alt: Leegstaande panden zoals nu
+            text: "Niets doen. Geen kosten, maar ook geen herstel voorzien."
+            variant: pullquote
+
+      - id: sc-04-quote
+        type: quote
+        text: "Er is geen gemakkelijke route. Er is alleen een goedkope, een trage en een pijnlijke."
+        attribution: "Rapport *Centrumvisie 2030*, gemeente Arnhem"
+        background: 04-quote-bg.jpg
+
+      - id: sc-04-longform-slot
+        type: longform
+        body: |
+          In juni stemt de gemeenteraad over het definitieve plan. De bewoners van de
+          Steenstraat wachten, zoals ze al tien jaar wachten.
+
+          *Dit verhaal kwam tot stand in het kader van het project Lokaal, met dank aan
+          Yvonne, Halil en de vijftien andere bewoners die hun tijd gaven.*

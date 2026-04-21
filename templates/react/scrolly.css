@@ -1,0 +1,155 @@
+/* Scrolly styles for React components — drop into your global stylesheet. */
+
+:root {
+  --scrolly-bg: #0b0b0b;
+  --scrolly-fg: #f5f5f5;
+  --scrolly-text-maxw: 40ch;
+  --scrolly-sticky-h: 100vh;
+  --scrolly-beat-min-h: 150vh;
+  --scrolly-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --scrolly-duration: 700ms;
+}
+
+.scrolly {
+  position: relative;
+  margin-block: 5rem;
+  background: var(--scrolly-bg);
+  color: var(--scrolly-fg);
+}
+
+.scrolly__sticky {
+  position: sticky;
+  top: 0;
+  height: var(--scrolly-sticky-h);
+  overflow: hidden;
+  z-index: 1;
+}
+
+.scrolly__visual {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity var(--scrolly-duration) var(--scrolly-ease);
+}
+
+.scrolly__visual[data-active="true"] {
+  opacity: 1;
+}
+
+.scrolly__vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.2) 60%, transparent 100%);
+  pointer-events: none;
+}
+
+.scrolly__beats {
+  position: relative;
+  z-index: 2;
+  margin-top: calc(var(--scrolly-sticky-h) * -1);
+  padding-block: calc(var(--scrolly-sticky-h) * 0.5);
+}
+
+.scrolly__beat {
+  min-height: var(--scrolly-beat-min-h);
+  display: flex;
+  align-items: center;
+  padding: 4rem 1.5rem;
+}
+
+.scrolly--side .scrolly__beat {
+  justify-content: flex-end;
+}
+.scrolly--side .scrolly__beat > * {
+  max-width: var(--scrolly-text-maxw);
+  margin-inline-end: 2rem;
+}
+
+.scrolly--overlay .scrolly__beat {
+  justify-content: flex-start;
+  align-items: flex-end;
+}
+.scrolly--overlay .scrolly__beat > * {
+  max-width: var(--scrolly-text-maxw);
+  padding: 1.25rem;
+  background: rgba(11, 11, 11, 0.7);
+  backdrop-filter: blur(6px);
+  border-radius: 4px;
+}
+
+.scrolly__beat-title {
+  font-family: var(--font-display, serif);
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  line-height: 1.2;
+  margin-block-end: 0.75rem;
+}
+
+.scrolly__beat-text {
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+/* Stepper (reduced motion fallback) */
+.scrolly--stepper {
+  padding: 2rem 1.5rem;
+}
+.scrolly--stepper .scrolly__visual--static {
+  position: static;
+  opacity: 1;
+  height: auto;
+  max-height: 60vh;
+  margin-bottom: 1.5rem;
+}
+.scrolly__stepper-content {
+  max-width: 60ch;
+  margin: 0 auto;
+}
+.scrolly__stepper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.scrolly__stepper button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  background: #1a1a1a;
+  color: #f5f5f5;
+  border: 1px solid rgba(255,255,255,0.15);
+  cursor: pointer;
+  font-size: 1.25rem;
+}
+.scrolly__stepper button:focus-visible {
+  outline: 2px solid #8ab4f8;
+  outline-offset: 2px;
+}
+.scrolly__stepper button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrolly__sticky { position: relative; height: auto; }
+  .scrolly__beats { margin-top: 0; padding-block: 0; }
+  .scrolly__beat { min-height: auto; padding-block: 1.5rem; }
+}
+
+@media (max-width: 768px) {
+  .scrolly--side .scrolly__beat {
+    justify-content: flex-start;
+    align-items: flex-end;
+  }
+  .scrolly--side .scrolly__beat > * {
+    max-width: none;
+    padding: 1rem;
+    background: rgba(11, 11, 11, 0.7);
+    backdrop-filter: blur(6px);
+    border-radius: 4px;
+  }
+}

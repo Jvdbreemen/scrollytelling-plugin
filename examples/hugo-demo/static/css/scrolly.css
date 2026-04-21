@@ -1,0 +1,194 @@
+/* ──────────────────────────────────────────────────────────────────
+   Scrolly — styles for Hugo theme
+   Append to themes/<your-theme>/assets/css/main.css
+   All values use tokens from :root — never hardcode.
+   ────────────────────────────────────────────────────────────────── */
+
+.scrolly {
+  --scrolly-sticky-h: 100vh;
+  --scrolly-beat-min-h: 150vh;
+  --scrolly-text-maxw: 40ch;
+  --scrolly-vignette: linear-gradient(
+    to top,
+    color-mix(in oklab, var(--bg-void) 85%, transparent) 0%,
+    color-mix(in oklab, var(--bg-void) 30%, transparent) 60%,
+    transparent 100%
+  );
+
+  position: relative;
+  margin-block: var(--space-10);
+  color: var(--text-primary);
+  background: var(--bg-void);
+}
+
+.scrolly__sticky {
+  position: sticky;
+  top: 0;
+  height: var(--scrolly-sticky-h);
+  overflow: hidden;
+  z-index: 1;
+}
+
+.scrolly__visual {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity var(--duration-reveal) var(--ease-default);
+  will-change: opacity;
+}
+
+.scrolly__visual[data-active="true"] {
+  opacity: 1;
+}
+
+.scrolly__vignette {
+  position: absolute;
+  inset: 0;
+  background: var(--scrolly-vignette);
+  pointer-events: none;
+}
+
+.scrolly__beats {
+  position: relative;
+  z-index: 2;
+  margin-top: calc(var(--scrolly-sticky-h) * -1);
+  padding-block: calc(var(--scrolly-sticky-h) * 0.5);
+}
+
+.scrolly__beat {
+  min-height: var(--scrolly-beat-min-h);
+  display: flex;
+  align-items: center;
+  padding-inline: var(--space-5);
+  padding-block: var(--space-8);
+}
+
+/* Side variant: text right, sticky visual left */
+.scrolly--sticky-image-side .scrolly__beat {
+  justify-content: flex-end;
+}
+.scrolly--sticky-image-side .scrolly__beat > * {
+  max-width: var(--scrolly-text-maxw);
+  margin-inline-end: var(--space-6);
+}
+
+/* Overlay variant: text bottom-left over sticky visual */
+.scrolly--sticky-image-overlay .scrolly__beat {
+  justify-content: flex-start;
+  align-items: flex-end;
+}
+.scrolly--sticky-image-overlay .scrolly__beat > * {
+  max-width: var(--scrolly-text-maxw);
+  padding: var(--space-5);
+  background: color-mix(in oklab, var(--bg-void) 70%, transparent);
+  backdrop-filter: blur(6px);
+  border-radius: var(--radius-md);
+}
+
+.scrolly__beat-title {
+  font-family: var(--font-display, serif);
+  font-size: var(--type-h3);
+  line-height: 1.2;
+  margin-block-end: var(--space-3);
+}
+
+.scrolly__beat-text {
+  font-family: var(--font-body);
+  font-size: var(--type-body);
+  line-height: 1.8;
+}
+
+.scrolly__beat-source {
+  display: block;
+  margin-block-start: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--type-meta);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.scrolly__beat--pullquote .scrolly__beat-text {
+  font-family: var(--font-quote, serif);
+  font-size: var(--type-quote);
+  font-style: italic;
+  line-height: 1.3;
+}
+
+/* Stepper fallback */
+.scrolly__stepper {
+  display: none;
+}
+.scrolly[data-reduced-motion="true"] .scrolly__stepper {
+  display: flex;
+  position: sticky;
+  bottom: var(--space-5);
+  z-index: 10;
+  justify-content: center;
+  gap: var(--space-4);
+  padding-block: var(--space-3);
+  background: color-mix(in oklab, var(--bg-void) 85%, transparent);
+  backdrop-filter: blur(8px);
+}
+.scrolly__stepper button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  font-size: var(--type-body);
+}
+.scrolly__stepper button:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+.scrolly__stepper button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* When reduced-motion is set, kill sticky positioning and show beats linearly */
+@media (prefers-reduced-motion: reduce) {
+  .scrolly__sticky {
+    position: relative;
+    height: auto;
+  }
+  .scrolly__beats {
+    margin-top: 0;
+    padding-block: 0;
+  }
+  .scrolly__beat {
+    min-height: auto;
+    padding-block: var(--space-6);
+  }
+  .scrolly__visual {
+    position: relative;
+    opacity: 1;
+    height: auto;
+    max-height: 70vh;
+  }
+  .scrolly__visual[data-active="true"] ~ .scrolly__visual {
+    display: none;
+  }
+}
+
+/* Mobile: side variant falls back to overlay */
+@media (max-width: 768px) {
+  .scrolly--sticky-image-side .scrolly__beat {
+    justify-content: flex-start;
+    align-items: flex-end;
+  }
+  .scrolly--sticky-image-side .scrolly__beat > * {
+    background: color-mix(in oklab, var(--bg-void) 70%, transparent);
+    backdrop-filter: blur(6px);
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+    max-width: none;
+  }
+}

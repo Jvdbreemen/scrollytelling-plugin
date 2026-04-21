@@ -1,0 +1,46 @@
+{{/*
+  Scrolly layout — full-page scrolly story in Hugo
+  Place at: themes/<your-theme>/layouts/<content-type>/scrolly.html
+  Activate via front matter: layout: scrolly
+*/}}
+
+{{ define "main" }}
+<article class="story story--scrolly" data-story-slug="{{ .Params.slug }}">
+
+  {{/* Hero */}}
+  <header class="story__hero">
+    {{ with .Params.hero_image }}
+      {{ $img := resources.Get . }}
+      {{ with $img }}
+        {{ $large := .Resize "1920x webp q90" }}
+        <img src="{{ $large.RelPermalink }}" alt="{{ $.Params.hero_alt }}" class="story__hero-img" loading="eager" />
+      {{ end }}
+    {{ end }}
+    <div class="story__hero-overlay">
+      <h1 class="story__title">{{ .Title }}</h1>
+      {{ with .Params.subtitle }}<p class="story__subtitle">{{ . }}</p>{{ end }}
+      {{ with .Params.reading_time_min }}<p class="story__meta">{{ . }} min leestijd</p>{{ end }}
+    </div>
+  </header>
+
+  {{/* Body — rendered markdown, inclusief scrolly-shortcodes */}}
+  <div class="story__body prose">
+    {{ .Content }}
+  </div>
+
+  {{/* Footer */}}
+  <footer class="story__footer">
+    {{ with .Params.authors }}
+      <p class="story__authors">
+        {{ range $i, $a := . }}{{ if $i }}, {{ end }}{{ .name }}{{ with .role }} <span class="story__author-role">({{ . }})</span>{{ end }}{{ end }}
+      </p>
+    {{ end }}
+    {{ with .Date }}<time datetime="{{ .Format "2006-01-02" }}" class="story__date">{{ .Format "2 January 2006" }}</time>{{ end }}
+  </footer>
+
+</article>
+
+{{/* Load scrolly JS only when this layout is used */}}
+{{ $scrolly := resources.Get "js/scrolly.js" | resources.Minify | resources.Fingerprint }}
+<script src="{{ $scrolly.RelPermalink }}" defer></script>
+{{ end }}

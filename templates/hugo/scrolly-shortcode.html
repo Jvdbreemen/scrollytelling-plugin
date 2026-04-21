@@ -1,0 +1,30 @@
+{{/*
+  Scrolly shortcode — gebruik in markdown
+  Usage in content:
+    {{< scrolly pattern="sticky-image-side" data="beats" >}}
+  Waar "beats" een key is in page Params, bijv.:
+    ---
+    beats:
+      - id: b01
+        image: "01.jpg"
+        alt: "Straat in avond"
+        text: "In 2014 waren er zes lege panden."
+      - id: b02
+        ...
+    ---
+*/}}
+
+{{ $pattern := .Get "pattern" | default "sticky-image-side" }}
+{{ $key := .Get "data" | default "beats" }}
+{{ $beats := index .Page.Params $key }}
+{{ $storyId := .Page.Params.slug | default .Page.File.BaseFileName }}
+
+{{ if $beats }}
+  {{ partial "scrolly-section.html" (dict
+    "Pattern" $pattern
+    "Beats" $beats
+    "StoryId" $storyId
+  ) }}
+{{ else }}
+  <!-- Geen beats gevonden onder Params.{{ $key }} -->
+{{ end }}

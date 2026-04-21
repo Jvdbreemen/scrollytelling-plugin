@@ -1,0 +1,19 @@
+{
+  "name": "scrollytelling-marketplace",
+  "description": "Marketplace voor de scrollytelling-plugin.",
+  "owner": {
+    "name": "Jim van den Breemen",
+    "url": "https://github.com/Jvdbreemen"
+  },
+  "plugins": [
+    {
+      "name": "scrollytelling",
+      "source": "./",
+      "description": "Journalistieke scrollytelling: script, Hugo, React, Pageflow, patterns, review.",
+      "version": "0.1.0",
+      "author": "Jim van den Breemen",
+      "category": "content",
+      "tags": ["scrollytelling", "journalism", "hugo", "react", "gsap"]
+    }
+  ]
+}

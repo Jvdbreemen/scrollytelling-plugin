@@ -1,0 +1,67 @@
+{{/*
+  Scrolly section partial — Hugo theme
+  Usage:
+    {{ partial "scrolly-section.html" (dict
+      "Pattern" "sticky-image-side"
+      "Beats" .Params.scrolly.beats
+      "StoryId" .Params.slug
+    ) }}
+
+  Required context:
+    .Pattern     — "sticky-image-side" | "sticky-image-overlay" | "sticky-video" | "sticky-map"
+    .Beats       — slice van beats (each: id, text, image, alt, title?)
+    .StoryId     — slug om image-paths te vormen
+
+  Optional:
+    .Background  — fallback/default image
+*/}}
+
+{{ $pattern := default "sticky-image-side" .Pattern }}
+{{ $beats := .Beats }}
+{{ $storyId := .StoryId }}
+
+<section class="scrolly scrolly--{{ $pattern }}" data-scrolly data-pattern="{{ $pattern }}">
+  <div class="scrolly__sticky" aria-hidden="true">
+    {{ range $i, $beat := $beats }}
+      {{ if $beat.image }}
+        {{ $img := resources.Get (printf "stories/%s/%s" $storyId $beat.image) }}
+        {{ with $img }}
+          {{ $webp := .Resize "1600x webp q85" }}
+          <img
+            src="{{ $webp.RelPermalink }}"
+            alt=""
+            class="scrolly__visual"
+            data-beat="{{ $beat.id }}"
+            data-index="{{ $i }}"
+            loading="{{ if eq $i 0 }}eager{{ else }}lazy{{ end }}"
+            decoding="async"
+          />
+        {{ end }}
+      {{ end }}
+    {{ end }}
+    <div class="scrolly__vignette"></div>
+  </div>
+
+  <div class="scrolly__beats">
+    {{ range $i, $beat := $beats }}
+      <article class="scrolly__beat{{ with $beat.variant }} scrolly__beat--{{ . }}{{ end }}"
+               data-beat="{{ $beat.id }}"
+               data-index="{{ $i }}">
+        {{ with $beat.title }}<h3 class="scrolly__beat-title">{{ . }}</h3>{{ end }}
+        <p class="scrolly__beat-text">{{ $beat.text | markdownify }}</p>
+        {{ with $beat.source }}
+          <cite class="scrolly__beat-source">
+            {{ .text }}{{ with .url }} <a href="{{ . }}">bron</a>{{ end }}
+          </cite>
+        {{ end }}
+      </article>
+    {{ end }}
+  </div>
+
+  {{/* Stepper fallback — hidden by default, shown via JS when prefers-reduced-motion */}}
+  <nav class="scrolly__stepper" aria-label="Stap-navigatie" hidden>
+    <button type="button" class="scrolly__stepper-prev" aria-label="Vorige stap">←</button>
+    <span class="scrolly__stepper-progress" aria-live="polite"></span>
+    <button type="button" class="scrolly__stepper-next" aria-label="Volgende stap">→</button>
+  </nav>
+</section>

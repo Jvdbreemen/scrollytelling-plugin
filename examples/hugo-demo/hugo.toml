@@ -1,0 +1,14 @@
+baseURL = "http://localhost:1313/"
+languageCode = "nl"
+title = "Scrolly Demo"
+
+[params]
+  description = "Demo voor het scrollytelling-plugin"
+
+[markup]
+  [markup.goldmark.renderer]
+    unsafe = true
+
+[imaging]
+  quality = 85
+  resampleFilter = "Lanczos"
